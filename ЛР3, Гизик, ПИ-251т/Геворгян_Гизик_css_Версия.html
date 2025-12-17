@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="Геворгян_Гизик.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация ОмГТУ - Лабораторная 3</title>
+    <style>
+        /* Дополнительные стили для лабораторной работы 3 */
+        .lab-section {
+            margin: 40px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lab-title {
+            color: #9DAD6F;
+            border-bottom: 2px solid #9DAD6F;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #5E574D;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #7D6D61;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 16px;
+        }
+        
+        .form-control.error {
+            border-color: #ff0000;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+        
+        .error-message {
+            color: #ff0000;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #00272B;
+            color: #C3DFE0;
+        }
+        
+        .btn-primary:hover {
+            background-color: #004147;
+        }
+        
+        .btn-danger {
+            background-color: #8B0000;
+            color: #FFFFFF;
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        .btn-danger:hover {
+            background-color: #A00000;
+        }
+        
+        /* Стили для таблицы с кнопками удаления */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .data-table th {
+            background-color: #00272B;
+            color: #C3DFE0;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .data-table td {
+            padding: 10px;
+            border-bottom: 1px solid #7D6D61;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background-color: rgba(0, 39, 43, 0.1);
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(157, 173, 111, 0.2);
+        }
+        
+        /* Стили для слайдера */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .slide-image {
+            max-width: 100%;
+            max-height: 70%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .slide-text {
+            color: #00272B;
+            font-size: 20px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 39, 43, 0.7);
+            color: #C3DFE0;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-nav:hover {
+            background-color: rgba(0, 39, 43, 0.9);
+        }
+        
+        .slider-prev {
+            left: 20px;
+        }
+        
+        .slider-next {
+            right: 20px;
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: #00272B;
+        }
+        
+        .auto-toggle {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .auto-toggle label {
+            color: #5E574D;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #00272B;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .success-message {
+            background-color: #9DAD6F;
+            color: #00272B;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="#таблица">таблица</a>
+        <h1 class="Main-title">Информация ОмГТУ - Лабораторная работа 3</h1>  
+        
+        <h2 class="title"> Омский государственный технический университет</h2>
+
+        <img class='main-image'src="https://avatars.mds.yandex.net/i?id=dafb9050443a8eb55e21fa35646daa804ad0d83d-5333360-images-thumbs&n=13" alt="Для изображения нужен интернет">
+        
+        <hr>
+        
+        <h2 id="contacts" class="title">Контактные данные:</h2>
+
+        <ul>
+         <li><p> <a class="link" target="_blank" href="https://www.omgtu.ru/">Сайт ОмГТУ</a></p></li>
+         <li><p> <a class="link" href="mailto:info@omgtu.ru">Почта ОмГТУ</a></p></li>
+         <li><p> <a class="link" href="tel:(3812) 65-33-89">Телефон ОмГТУ</a></p></li>
+        </ul>
+
+        <hr> 
+
+        <h2 class="title">Факультеты ОмГТУ:</h2>
+
+        <ol class="Omsk">
+            <li>ФиТИКС</li>
+            <li>ФТНГ</li>
+            <li>РТФ</li>
+            <li>ФЭСиУ</li>
+            <li>ХТФ</li>
+            <li>ФГО</li>
+            <li>ФДП</li>
+        </ol>
+        
+        <hr>
+        <h2 id="таблица" class="title"> Плюсы Омских университетов:</h2>
+        <table border="2" cellpadding="15" class="table"> 
+            <tr> 
+                <td>ОмГТУ</td>
+                <td>Большой перечень образовательных программ</td>
+                <td>Практическая направленность обучения</td>
+                <td>Активная научная работа</td>
+            </tr> 
+            <tr> 
+                <td>СиБАДИ</td>
+                <td>Мощная научно-исследовательская база</td>
+                <td>Разнообразие направлений подготовки</td>
+                <td>Внеучебная деятельность</td>
+            </tr> 
+            <tr> 
+                <td>ОмГМУ</td>
+                <td>Образовательные возможности</td>
+                <td>Научно-исследовательская деятельность</td>
+                <td>Внеучебная деятельность</td>
+            </tr> 
+            <tr> 
+                <td>ОмГУ</td>
+                <td>Разнообразие образовательных программ</td>
+                <td>Перспективы трудоустройства</td>
+                <td>Отсрочка от службы в армии</td>
+            </tr> 
+        </table>
+        
+        <!-- Лабораторная работа 3 - Задание 1 -->
+        <div class="lab-section">
+            <h2 class="lab-title">Задание 1: Управление данными в таблице</h2>
+            
+            <div class="form-container">
+                <h3 class="title">Добавление новых данных</h3>
+                <form id="dataForm">
+                    <div class="form-group">
+                        <label for="name">Имя:</label>
+                        <input type="text" id="name" class="form-control" placeholder="Введите имя">
+                        <div class="error-message" id="nameError">Поле "Имя" обязательно для заполнения</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="text" id="email" class="form-control" placeholder="Введите email">
+                        <div class="error-message" id="emailError">Введите корректный email (например, user@example.com)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон:</label>
+                        <input type="text" id="phone" class="form-control" placeholder="Введите телефон">
+                        <div class="error-message" id="phoneError">Поле "Телефон" обязательно для заполнения</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                    <div class="success-message" id="successMessage">Данные успешно добавлены!</div>
+                </form>
+            </div>
+            
+            <div class="table-container">
+                <h3 class="title">Таблица данных</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Email</th>
+                            <th>Телефон</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTableBody">
+                        <!-- Данные будут загружаться из localStorage -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Лабораторная работа 3 - Задание 2 -->
+        <div class="lab-section">
+            <h2 class="lab-title">Задание 2: Слайдер</h2>
+            
+            <div class="slider-container">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide" style="background-color: #C3DFE0;">
+                        <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/3/30/Omgtu_logo.jpg/300px-Omgtu_logo.jpg" alt="Логотип ОмГТУ" class="slide-image">
+                        <div class="slide-text">Омский государственный технический университет - ведущий технический вуз региона</div>
+                    </div>
+                    <div class="slide" style="background-color: #9DAD6F;">
+                        <div class="slide-text" style="font-size: 28px; color: #00272B;">ОмГТУ предлагает более 150 образовательных программ</div>
+                        <div class="slide-text" style="margin-top: 20px;">Подготовка специалистов в различных областях техники и технологий</div>
+                    </div>
+                    <div class="slide" style="background-color: #00272B;">
+                        <div class="slide-text" style="color: #C3DFE0; font-size: 24px;">Научно-исследовательская деятельность</div>
+                        <div class="slide-text" style="color: #C3DFE0; margin-top: 20px;">Университет ведет активную научную работу по приоритетным направлениям развития техники и технологий</div>
+                    </div>
+                    <div class="slide" style="background-color: #7D6D61;">
+                        <img src="https://www.omgtu.ru/general_information/media/2020/10/1_%D0%93%D0%9B%D0%92.jpg" alt="Главный корпус ОмГТУ" class="slide-image">
+                        <div class="slide-text" style="color: #FFFFFF;">Главный корпус ОмГТУ расположен в историческом центре Омска</div>
+                    </div>
+                    <div class="slide" style="background-color: #5E574D;">
+                        <div class="slide-text" style="color: #C3DFE0; font-size: 26px;">Международное сотрудничество</div>
+                        <div class="slide-text" style="color: #C3DFE0; margin-top: 20px;">ОмГТУ сотрудничает с университетами из 20 стран мира</div>
+                    </div>
+                </div>
+                
+                <button class="slider-nav slider-prev">❮</button>
+                <button class="slider-nav slider-next">❯</button>
+                
+                <div class="slider-dots" id="sliderDots">
+                    <!-- Точки будут созданы динамически -->
+                </div>
+            </div>
+            
+            <div class="auto-toggle">
+                <label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="autoSlideToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </div>
+                    Автоматическое переключение (каждые 5 секунд)
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Задание 1: Управление данными в таблице
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загрузка данных из localStorage
+            loadTableData();
+            
+            // Обработчик отправки формы
+            document.getElementById('dataForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addDataToTable();
+            });
+            
+            // Инициализация слайдера
+            initSlider();
+        });
+        
+        // Функции для задания 1
+        function validateForm() {
+            let isValid = true;
+            
+            // Сброс предыдущих ошибок
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            // Валидация имени
+            const nameInput = document.getElementById('name');
+            if (!nameInput.value.trim()) {
+                nameInput.classList.add('error');
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Валидация email
+            const emailInput = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value)) {
+                emailInput.classList.add('error');
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Валидация телефона
+            const phoneInput = document.getElementById('phone');
+            if (!phoneInput.value.trim()) {
+                phoneInput.classList.add('error');
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function addDataToTable() {
+            if (!validateForm()) {
+                return;
+            }
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Получаем существующие данные из localStorage
+            let tableData = JSON.parse(localStorage.getItem('tableData')) || [];
+            
+            // Добавляем новую запись
+            tableData.push({ name, email, phone });
+            
+            // Сохраняем в localStorage
+            localStorage.setItem('tableData', JSON.stringify(tableData));
+            
+            // Обновляем таблицу
+            updateTable();
+            
+            // Показываем сообщение об успехе
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+            
+            // Очищаем форму
+            document.getElementById('dataForm').reset();
+        }
+        
+        function loadTableData() {
+            updateTable();
+        }
+        
+        function updateTable() {
+            const tableBody = document.getElementById('dataTableBody');
+            const tableData = JSON.parse(localStorage.getItem('tableData')) || [];
+            
+            // Очищаем таблицу
+            tableBody.innerHTML = '';
+            
+            // Добавляем строки
+            tableData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                
+                const nameCell = document.createElement('td');
+                nameCell.textContent = item.name;
+                
+                const emailCell = document.createElement('td');
+                emailCell.textContent = item.email;
+                
+                const phoneCell = document.createElement('td');
+                phoneCell.textContent = item.phone;
+                
+                const actionCell = document.createElement('td');
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Удалить';
+                deleteButton.className = 'btn btn-danger';
+                deleteButton.addEventListener('click', function() {
+                    deleteRow(index);
+                });
+                
+                actionCell.appendChild(deleteButton);
+                
+                row.appendChild(nameCell);
+                row.appendChild(emailCell);
+                row.appendChild(phoneCell);
+                row.appendChild(actionCell);
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function deleteRow(index) {
+            let tableData = JSON.parse(localStorage.getItem('tableData')) || [];
+            
+            // Удаляем элемент по индексу
+            tableData.splice(index, 1);
+            
+            // Сохраняем обновленные данные
+            localStorage.setItem('tableData', JSON.stringify(tableData));
+            
+            // Обновляем таблицу
+            updateTable();
+        }
+        
+        // Задание 2: Слайдер
+        let currentSlide = 0;
+        let slideInterval;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function initSlider() {
+            // Создаем точки для навигации
+            createDots();
+            
+            // Показываем первый слайд
+            updateSlider();
+            
+            // Запускаем автоматическое переключение
+            startAutoSlide();
+            
+            // Обработчики для кнопок навигации
+            document.querySelector('.slider-prev').addEventListener('click', showPrevSlide);
+            document.querySelector('.slider-next').addEventListener('click', showNextSlide);
+            
+            // Обработчик для переключателя автоматического переключения
+            document.getElementById('autoSlideToggle').addEventListener('change', function() {
+                if (this.checked) {
+                    startAutoSlide();
+                } else {
+                    stopAutoSlide();
+                }
+            });
+        }
+        
+        function createDots() {
+            const dotsContainer = document.getElementById('sliderDots');
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'slider-dot';
+                if (i === 0) dot.classList.add('active');
+                dot.setAttribute('data-index', i);
+                dot.addEventListener('click', function() {
+                    goToSlide(parseInt(this.getAttribute('data-index')));
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+        
+        function updateSlider() {
+            const track = document.getElementById('sliderTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Обновляем активную точку
+            document.querySelectorAll('.slider-dot').forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        function showNextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+        
+        function showPrevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+        
+        function startAutoSlide() {
+            stopAutoSlide(); // Останавливаем предыдущий интервал, если был
+            slideInterval = setInterval(showNextSlide, 5000);
+        }
+        
+        function stopAutoSlide() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+            }
+        }
+    </script>
+</body>
+</html>
